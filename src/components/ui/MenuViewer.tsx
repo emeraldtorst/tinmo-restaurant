@@ -159,7 +159,7 @@ export function MenuCards({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const { open } = useMenuViewer();
   const { menus } = useLocaleText();
   return (
-    <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 md:gap-5 wide:grid-cols-4">
+    <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-4 lg:gap-5">
       {menuFiles.map((m) => (
         <li key={m.id}>
           <button
@@ -167,7 +167,7 @@ export function MenuCards({ tone = "dark" }: { tone?: "dark" | "light" }) {
             onClick={() => open(m.id)}
             aria-haspopup="dialog"
             className={cn(
-              "flex h-full w-full flex-col justify-between gap-14 border p-6 text-left transition-colors duration-300 md:min-h-[14rem] md:p-8",
+              "flex h-full w-full flex-col justify-between gap-14 border p-6 text-left transition-colors duration-300 md:min-h-[14rem] md:p-6 lg:p-8",
               tone === "dark" ? "border-bone/25 hover:bg-bone hover:text-ink" : "border-line hover:bg-ink hover:text-paper",
             )}
           >

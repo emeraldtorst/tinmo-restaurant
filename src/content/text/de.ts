@@ -73,8 +73,7 @@ export const de: TextBundle = {
   },
   menus: {
     title: "Speisekarte",
-    lunchA: { name: "Lunch Menü A", note: "Di und Do, 11–17 Uhr. Mit Vorspeise und Obst" },
-    lunchB: { name: "Lunch Menü B", note: "Mi und Fr, 11–17 Uhr. Mit Vorspeise und Obst" },
+    lunch: { name: "Lunch Menü", note: "Dienstag bis Freitag, 11–17 Uhr" },
     food: { name: "Speisekarte", note: "Sushi, Dim Sum, Udon, Curry, Sake und Getränke" },
     patisserie: { name: "Pâtisserie", note: "Matcha-Terramisu, Pistazie, Kumo und mehr" },
     view: "Ansehen",
