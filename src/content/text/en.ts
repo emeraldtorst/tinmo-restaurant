@@ -83,6 +83,13 @@ export const en = {
     close: "Close",
     tabs: "Menus",
   },
+  promo: {
+    eyebrow: "Grand Opening Special",
+    heading: "30% off all food",
+    dates: "17 – 29 November 2026",
+    body: "To celebrate the opening of TINMO, all food is 30% off. The offer runs from 17 to 29 November 2026. Reserve your table online or by phone.",
+    label: "Video: the opening offer at TINMO"
+  },
   gallery: {
     heading: "Our story",
     paragraphs: [
@@ -90,12 +97,7 @@ export const en = {
       "For us, TINMO is more than a restaurant. After more than 20 years in hospitality and twelve years in our small restaurant, we, as a couple, have fulfilled a long-cherished dream: to create a place where good food and warm hospitality come together.",
       "In the heart of Vienna’s city centre, TINMO brings together the diversity of Asian cuisine – from freshly prepared sushi and creative signature rolls to fine dim sum, udon, aromatic Thai curries and much-loved Asian classics. Warm wood tones, soft lighting and loving details create a cosy atmosphere in which you will want to linger.",
       "Whether for lunch, dinner with friends or special moments with the family – at TINMO we want to turn small moments into beautiful memories."
-    ],
-    promo: {
-      eyebrow: "Opening offer",
-      caption: "30% off all food – until 29 November.",
-      label: "Video: the opening offer at TINMO"
-    },
+    ]
   },
   visit: {
     heading: "Visit us",

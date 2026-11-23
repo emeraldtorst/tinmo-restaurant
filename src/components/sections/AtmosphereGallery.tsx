@@ -1,5 +1,4 @@
 import Ornament from "@/components/ui/Ornament";
-import PromoVideo from "@/components/ui/PromoVideo";
 import Container from "@/components/ui/Container";
 import { Photo, type LightboxItem } from "@/components/ui/Lightbox";
 import type { ImageAsset } from "@/types/content";
@@ -8,8 +7,6 @@ interface RoomProps {
   heading: string;
   /** The story, in paragraphs. The first one is set larger as the opening. */
   paragraphs: string[];
-  /** The small opening-offer video under the heading. */
-  promo: { eyebrow: string; caption: string; label: string };
   /** Photographs in rows; every photo is shown whole, and the photos in a row share one height. */
   rows: ImageAsset[][];
 }
@@ -18,7 +15,7 @@ interface RoomProps {
  * The room: rows where each photograph keeps its own shape (nothing is cropped) and the row shares one height, because
  * each photo's width follows its proportions. On a phone the photos simply stack. A tap opens a photo large.
  */
-export default function AtmosphereGallery({ heading, paragraphs, promo, rows }: RoomProps) {
+export default function AtmosphereGallery({ heading, paragraphs, rows }: RoomProps) {
   const [opening, ...rest] = paragraphs;
   const group: LightboxItem[] = rows.flat().map((image) => ({ image }));
   const indexed = rows.map((row) => row.map((image) => ({ image, index: group.findIndex((g) => g.image.src === image.src) })));
@@ -33,7 +30,7 @@ export default function AtmosphereGallery({ heading, paragraphs, promo, rows }: 
               {heading}
             </h2>
           </div>
-          <div className="col-span-6 md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:pt-3">
+          <div className="col-span-6 md:col-span-6 md:col-start-7 md:pt-3">
             <p className="font-display text-[1.375rem] leading-snug md:text-[1.75rem]">{opening}</p>
             <div className="mt-8 grid gap-5 text-muted-strong md:mt-10">
               {rest.map((p) => (
@@ -41,11 +38,6 @@ export default function AtmosphereGallery({ heading, paragraphs, promo, rows }: 
                   {p}
                 </p>
               ))}
-            </div>
-          </div>
-          <div className="col-span-6 md:col-span-5 md:col-start-1 md:row-start-2 md:self-start">
-            <div className="md:sticky md:top-28">
-              <PromoVideo {...promo} />
             </div>
           </div>
         </div>

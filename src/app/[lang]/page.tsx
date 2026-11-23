@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import AtmosphereGallery from "@/components/sections/AtmosphereGallery";
 import GuestsAndPress from "@/components/sections/GuestsAndPress";
 import Hero from "@/components/sections/Hero";
+import PromoSection from "@/components/sections/PromoSection";
 import ReservationCTA from "@/components/sections/ReservationCTA";
 import SignatureDishes from "@/components/sections/SignatureDishes";
 import VisitSection from "@/components/sections/VisitSection";
@@ -25,7 +26,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         image={m.pines}
         video={{ videoLabel: text.alt.heroVideo, variants: heroVideo.variants }}
       />
-      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} promo={text.gallery.promo} rows={[[m.corner, m.windowWall], [m.barFlowers, m.stairs, m.sushi3]]} />
+      <PromoSection text={text.promo} />
+      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} rows={[[m.corner, m.windowWall], [m.barFlowers, m.stairs, m.sushi3]]} />
       <SignatureDishes
         heading={text.dishes.heading}
         intro={text.dishes.intro}

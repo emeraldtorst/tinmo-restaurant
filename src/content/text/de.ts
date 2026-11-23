@@ -81,6 +81,13 @@ export const de: TextBundle = {
     close: "Schließen",
     tabs: "Speisekarten",
   },
+  promo: {
+    eyebrow: "Grand Opening Special",
+    heading: "30 % Rabatt auf alle Speisen",
+    dates: "17. – 29. November 2026",
+    body: "Zur Eröffnung von TINMO erhalten Sie 30 % Rabatt auf alle Speisen. Die Aktion gilt vom 17. bis 29. November 2026. Reservieren Sie Ihren Tisch online oder telefonisch.",
+    label: "Video: Die Eröffnungsaktion bei TINMO"
+  },
   gallery: {
     heading: "Unsere Story",
     paragraphs: [
@@ -88,12 +95,7 @@ export const de: TextBundle = {
       "Für uns ist TINMO mehr als nur ein Restaurant. Nach über 20 Jahren Erfahrung in der Gastronomie und zwölf Jahren in unserem kleinen Restaurant haben wir uns als Ehepaar einen lang gehegten Traum erfüllt: einen Ort zu schaffen, an dem gutes Essen und herzliche Gastfreundschaft zusammenkommen.",
       "Mitten in der Wiener Innenstadt vereint TINMO die Vielfalt der asiatischen Küche – von frisch zubereitetem Sushi und kreativen Signature Rolls über feine Dim Sum bis hin zu Udon, aromatischen Thai Currys und beliebten asiatischen Klassikern. Warme Holztöne, sanftes Licht und liebevolle Details schaffen eine gemütliche Atmosphäre, in der man gerne verweilt.",
       "Ob zum Mittagessen, zum Abendessen mit Freunden oder für besondere Momente mit der Familie – bei TINMO möchten wir aus kleinen Augenblicken schöne Erinnerungen machen."
-    ],
-    promo: {
-      eyebrow: "Eröffnungsaktion",
-      caption: "30 % Rabatt auf alle Speisen – noch bis 29. November.",
-      label: "Video: Die Eröffnungsaktion bei TINMO"
-    },
+    ]
   },
   visit: {
     heading: "Besuchen Sie uns",
