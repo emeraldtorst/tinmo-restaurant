@@ -89,6 +89,11 @@ export const de: TextBundle = {
       "Mitten in der Wiener Innenstadt vereint TINMO die Vielfalt der asiatischen Küche – von frisch zubereitetem Sushi und kreativen Signature Rolls über feine Dim Sum bis hin zu Udon, aromatischen Thai Currys und beliebten asiatischen Klassikern. Warme Holztöne, sanftes Licht und liebevolle Details schaffen eine gemütliche Atmosphäre, in der man gerne verweilt.",
       "Ob zum Mittagessen, zum Abendessen mit Freunden oder für besondere Momente mit der Familie – bei TINMO möchten wir aus kleinen Augenblicken schöne Erinnerungen machen."
     ],
+    promo: {
+      eyebrow: "Eröffnungsaktion",
+      caption: "30 % Rabatt auf alle Speisen – noch bis 29. November.",
+      label: "Video: Die Eröffnungsaktion bei TINMO"
+    },
   },
   visit: {
     heading: "Besuchen Sie uns",

@@ -91,6 +91,11 @@ export const en = {
       "In the heart of Vienna’s city centre, TINMO brings together the diversity of Asian cuisine – from freshly prepared sushi and creative signature rolls to fine dim sum, udon, aromatic Thai curries and much-loved Asian classics. Warm wood tones, soft lighting and loving details create a cosy atmosphere in which you will want to linger.",
       "Whether for lunch, dinner with friends or special moments with the family – at TINMO we want to turn small moments into beautiful memories."
     ],
+    promo: {
+      eyebrow: "Opening offer",
+      caption: "30% off all food – until 29 November.",
+      label: "Video: the opening offer at TINMO"
+    },
   },
   visit: {
     heading: "Visit us",
