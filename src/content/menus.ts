@@ -7,12 +7,16 @@
  * To update a menu: replace the PDF in /public/menu, re-render its pages (use a NEW image name, optimised copies are
  * cached for 31 days) and update this list. Names and notes are in text/en.ts + de.ts (`menus`).
  * The lunch PDF keeps its original address (/menu/lunch.pdf) so links to it that are already out in the world keep working.
+ * The lunch menu changes every week: run `node scripts/update-lunch-menu.mjs "<new PDF>"` and it does all of the above
+ * for the "lunch" entry (new page images, PDF swap, this list).
  */
 export const menuFiles = [
   {
     id: "lunch",
     file: "/menu/lunch.pdf",
-    spreads: [[{ src: "/menu/pages/lunch-menu-01.webp", width: 1300, height: 1839 }]],
+    spreads: [
+      [{ src: "/menu/pages/lunch-20261201-01.webp", width: 1300, height: 1839 }],
+    ],
   },
   {
     id: "food",
