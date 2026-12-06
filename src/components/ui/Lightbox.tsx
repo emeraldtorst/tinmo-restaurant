@@ -29,7 +29,7 @@ interface LightboxContextValue {
 
 const LightboxContext = createContext<LightboxContextValue | null>(null);
 
-function useLightbox(): LightboxContextValue {
+export function useLightbox(): LightboxContextValue {
   const ctx = useContext(LightboxContext);
   if (!ctx) throw new Error("useLightbox must be used inside <LightboxProvider>");
   return ctx;
@@ -139,16 +139,6 @@ interface PhotoProps {
   group: LightboxItem[];
   index: number;
   sizes: string;
-}
-
-/** A text button that opens the large view on `items[index]`, e.g. "See more photos". */
-export function OpenPhotosButton({ items, index, children }: { items: LightboxItem[]; index: number; children: ReactNode }) {
-  const { open } = useLightbox();
-  return (
-    <button type="button" onClick={() => open(items, index)} aria-haspopup="dialog" className="tm-link tm-tap tm-label" data-underline>
-      {children}
-    </button>
-  );
 }
 
 /** A photograph, shown whole in its own shape; a tap opens it large. */

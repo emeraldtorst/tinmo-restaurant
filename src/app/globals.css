@@ -8,17 +8,17 @@
    ========================================================================== */
 @theme static {
   /* Colour */
-  --color-paper: #fdf9f1; /* washi — a warm cream */
-  --color-stone: #f4ebe0;
-  --color-ink: #2a0d10; /* deep lacquer, almost black-red */
-  --color-ink-soft: #3b161a;
-  --color-muted: #85706a; /* decorative / >=24px only */
-  --color-muted-strong: #5a4742; /* secondary body text */
-  --color-line: #e6d8cc;
-  --color-line-dark: rgba(245, 237, 225, 0.18); /* hairline on dark surfaces */
-  --color-accent: #9b1b22; /* TINMO red — lacquer red (the logo is recoloured to match) */
-  --color-accent-deep: #6c1016;
-  --color-bone: #f5ede1;
+  --color-paper: #ffffff; /* white */
+  --color-stone: #f5f5f2;
+  --color-ink: #262d16; /* deep moss */
+  --color-ink-soft: #313a1d;
+  --color-muted: #76785f; /* decorative / >=24px only */
+  --color-muted-strong: #565a41; /* secondary body text */
+  --color-line: #dcdac4;
+  --color-line-dark: rgba(243, 241, 226, 0.18); /* hairline on moss surfaces */
+  --color-accent: #5e6b2e; /* TINMO olive — sampled from the logo */
+  --color-accent-deep: #3f4a1d;
+  --color-bone: #f3f1e2;
   --color-gold: #d99a4a; /* lantern amber — thin outlines and hover on dark surfaces only */
 
   /* Typography (families are injected by next/font in layout.tsx) */
@@ -109,8 +109,6 @@
     line-height: 1.65;
     color: var(--color-ink);
     background-color: var(--color-paper);
-    /* Static paper grain: a tiny tiled SVG-noise, ~4% — no fixed overlays, no filters at paint time */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .13 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -272,24 +270,12 @@
   .scrim-bottom {
     background: linear-gradient(
       to top,
-      rgba(26, 7, 9, 0.82) 0%,
-      rgba(26, 7, 9, 0.4) 40%,
-      rgba(26, 7, 9, 0) 72%
-    );
-  }
-  .scrim-top {
-    background: linear-gradient(to bottom, rgba(26, 7, 9, 0.5), rgba(26, 7, 9, 0) 24%);
-  }
-  /* The home video keeps its original, neutral-dark overlay: no red tint over the footage. */
-  .scrim-hero-bottom {
-    background: linear-gradient(
-      to top,
       rgba(22, 27, 12, 0.82) 0%,
       rgba(22, 27, 12, 0.4) 40%,
       rgba(22, 27, 12, 0) 72%
     );
   }
-  .scrim-hero-top {
+  .scrim-top {
     background: linear-gradient(to bottom, rgba(22, 27, 12, 0.5), rgba(22, 27, 12, 0) 24%);
   }
   .scrim-red {
@@ -297,7 +283,7 @@
     mix-blend-mode: multiply;
   }
   .scrim-flat {
-    background: rgba(36, 9, 12, 0.5);
+    background: rgba(30, 38, 16, 0.5);
   }
 
   /* ---------- Buttons ---------- */
@@ -864,7 +850,7 @@
     }
     .tm-lift:hover {
       transform: translate3d(0, -4px, 0);
-      box-shadow: 0 18px 40px -22px rgba(26, 7, 9, 0.55);
+      box-shadow: 0 18px 40px -22px rgba(22, 27, 12, 0.55);
     }
   }
 
@@ -880,7 +866,7 @@
       bottom: 1.5rem;
       width: 1px;
       height: 3.5rem;
-      background: linear-gradient(to bottom, transparent, rgba(245, 237, 225, 0.35));
+      background: linear-gradient(to bottom, transparent, rgba(243, 241, 226, 0.35));
       pointer-events: none;
     }
     html.motion-ok .tm-scrollcue::after {
@@ -900,6 +886,149 @@
     20% { opacity: 1; }
     80% { opacity: 1; }
     100% { transform: translateY(3.3rem); opacity: 0; }
+  }
+}
+
+
+
+
+/* ==========================================================================
+   Photo film: every photo whole, one height, the current one in the middle
+   ========================================================================== */
+@layer components {
+  .tm-film {
+    --film-h: min(58svh, 28rem);
+    outline: none;
+  }
+  @media (min-width: 768px) {
+    .tm-film {
+      --film-h: min(64svh, 38rem);
+    }
+  }
+  .tm-film__viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    /* the neighbours fade out towards the edges */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  .tm-film__viewport:active {
+    cursor: grabbing;
+  }
+  .tm-film__track {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: max-content;
+    will-change: transform;
+    transition:
+      transform 1200ms var(--ease-tinmo-inout),
+      opacity 700ms var(--ease-tinmo);
+  }
+  .tm-film__track[data-ready="false"] {
+    opacity: 0;
+    transition: none;
+  }
+  .tm-film__slide {
+    position: relative;
+    flex: none;
+    /* never wider than 88% of the screen, whatever the photo's shape */
+    height: min(var(--film-h), calc(88vw / var(--r)));
+    aspect-ratio: var(--r);
+    opacity: 0.34;
+    transform: scale(0.94);
+    transition:
+      opacity 1000ms var(--ease-tinmo),
+      transform 1000ms var(--ease-tinmo);
+  }
+  .tm-film__slide[data-active="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .tm-film__hit {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .tm-film__slide[data-active="true"] .tm-film__hit {
+    cursor: zoom-in;
+  }
+  .tm-film__bar {
+    height: 1px;
+    margin-top: 1.5rem;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    overflow: hidden;
+  }
+  .tm-film__progress {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: var(--color-gold);
+  }
+  .tm-film__progress[data-running="true"] {
+    animation: tm-film-progress 5600ms linear forwards;
+  }
+  @keyframes tm-film-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .tm-film__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 1.25rem;
+  }
+  .tm-film__caption {
+    margin: 0;
+    min-height: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .tm-film__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tm-film__count {
+    margin-right: 0.75rem;
+    font-size: var(--text-small);
+    opacity: 0.75;
+  }
+  .tm-film__ctrl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition:
+      background-color 300ms var(--ease-tinmo),
+      color 300ms var(--ease-tinmo),
+      border-color 300ms var(--ease-tinmo);
+  }
+  .tm-film__ctrl:hover {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
   }
 }
 

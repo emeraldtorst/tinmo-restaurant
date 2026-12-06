@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FDF9F1",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

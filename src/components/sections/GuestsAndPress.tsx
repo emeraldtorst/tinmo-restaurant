@@ -60,7 +60,7 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
 
         <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
           {reviews.map((r, i) => (
-            <li key={r.name} className="tm-frame tm-lift flex flex-col border border-line bg-bone p-7 md:p-9" data-reveal="fade-up" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+            <li key={r.name} className="tm-frame tm-lift flex flex-col border border-line bg-paper p-7 md:p-9" data-reveal="fade-up" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
               <span role="img" aria-label={text.stars} className="text-[0.95rem] tracking-[0.2em] text-accent">
                 ★★★★★
               </span>
@@ -89,7 +89,7 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
       </Container>
     </section>
 
-    <section id="press" aria-labelledby="press-title" data-tone="dark" className="bg-ink py-section text-bone">
+    <section id="press" aria-labelledby="press-title" className="border-t border-line bg-paper py-section text-ink">
       <Container>
         <Ornament />
         <h2 id="press-title" className="text-display-md" data-reveal="fade-up">
@@ -97,11 +97,11 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
         </h2>
         <ul className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
           {press.map((p, i) => (
-            <li key={p.url} className="tm-frame tm-lift flex flex-col border border-line-dark p-8 md:p-12" data-reveal="fade-up" style={{ "--d": `${i * 140}ms` } as React.CSSProperties}>
+            <li key={p.url} className="tm-frame tm-lift flex flex-col border border-line p-8 md:p-12" data-reveal="fade-up" style={{ "--d": `${i * 140}ms` } as React.CSSProperties}>
               <span
                 role="img"
                 aria-label={p.outlet}
-                className="block bg-bone"
+                className="block bg-ink"
                 style={{
                   height: p.logo.height,
                   width: `calc(${p.logo.height} * ${p.logo.ratio})`,
@@ -110,14 +110,14 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
                   WebkitMask: `url(${p.logo.src}) left center / contain no-repeat`,
                 }}
               />
-              <div className="my-7 h-px w-full bg-line-dark" aria-hidden="true" />
-              <p className="tm-label text-bone/70">
+              <div className="my-7 h-px w-full bg-line" aria-hidden="true" />
+              <p className="tm-label text-muted-strong">
                 <time dateTime={p.date}>{fmt.format(new Date(p.date))}</time>
               </p>
               <h3 lang="de" className="mt-3 font-display text-[1.5rem] leading-snug md:text-[1.75rem]">
                 {p.title}
               </h3>
-              <p className="mt-4 max-w-[34rem] flex-1 text-bone/75">{text.summaries[i]}</p>
+              <p className="mt-4 max-w-[34rem] flex-1 text-muted-strong">{text.summaries[i]}</p>
               <a className="tm-link tm-tap mt-6 inline-flex text-small" data-underline href={p.url} target="_blank" rel="noopener noreferrer">
                 {text.readArticle}
               </a>

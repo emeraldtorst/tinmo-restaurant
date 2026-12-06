@@ -49,14 +49,13 @@ export default function Navbar({ links, homeHref }: NavbarProps) {
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-[450ms]",
           dark ? "border-transparent text-bone" : "border-line bg-paper text-ink",
-          open && "border-transparent bg-transparent text-bone",
         )}
-        data-tone={dark || open ? "dark" : "light"}
+        data-tone={dark ? "dark" : "light"}
       >
         <div className="mx-auto flex h-[4.5rem] w-full max-w-content items-center justify-between px-gutter">
           <Link href={homeHref} prefetch={false} aria-label={ui.homeAria} className="block">
             <Image
-              src={dark || open ? "/brand/tinmo-mark-cream.png" : "/brand/tinmo-mark-red.png"}
+              src={dark ? "/brand/tinmo-mark-cream.png" : "/brand/tinmo-mark-olive.png"}
               alt=""
               width={1400}
               height={342}
@@ -75,7 +74,7 @@ export default function Navbar({ links, homeHref }: NavbarProps) {
 
           <div className="flex items-center gap-3">
             <LanguageSwitch className="hidden lg:flex" />
-            <ReserveButton size="sm" tone={dark || open ? "dark" : "light"} arrow={false} />
+            <ReserveButton size="sm" tone={dark ? "dark" : "light"} arrow={false} />
             <button
               type="button"
               className="tm-label -mr-2 inline-flex h-11 min-w-11 items-center justify-center px-2 lg:hidden"

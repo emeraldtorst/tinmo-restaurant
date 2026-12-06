@@ -66,14 +66,13 @@ export default function MobileMenu({ open, onClose, links }: MobileMenuProps) {
       aria-label={ui.menuOpen}
       hidden={!open}
       data-open={open}
-      data-tone="dark"
-      className="tm-mobile-menu fixed inset-0 z-40 bg-ink-soft text-bone lg:hidden"
+      className="tm-mobile-menu fixed inset-0 z-40 bg-paper text-ink lg:hidden"
     >
       <div className="flex h-full flex-col justify-between px-gutter pb-10 pt-28">
         <nav aria-label={ui.navMobile}>
           <ul className="m-0 list-none p-0">
             {links.map((link, i) => (
-              <li key={link.href} className="tm-mobile-menu__item border-b border-line-dark" style={{ ["--i" as string]: i }}>
+              <li key={link.href} className="tm-mobile-menu__item border-b border-line" style={{ ["--i" as string]: i }}>
                 <Link href={link.href} prefetch={false} onClick={onClose} className="block py-5 font-display text-display-sm font-light">
                   {link.label}
                 </Link>
@@ -82,13 +81,13 @@ export default function MobileMenu({ open, onClose, links }: MobileMenuProps) {
           </ul>
         </nav>
         <div className="tm-mobile-menu__item" style={{ ["--i" as string]: 4 }}>
-          <p className="tm-label text-bone">{cuisine}</p>
-          <p className="mt-3 text-small text-bone/75">{address.lines.join(", ")}</p>
-          <p className="mt-1 text-small text-bone/75">
+          <p className="tm-label">{cuisine}</p>
+          <p className="mt-3 text-small text-muted-strong">{address.lines.join(", ")}</p>
+          <p className="mt-1 text-small text-muted-strong">
             {phone.href ? <a href={phone.href}>{phone.text}</a> : phone.text}
           </p>
           <div className="mt-6 flex items-center justify-between">
-            <ReserveButton tone="dark" size="lg" />
+            <ReserveButton size="lg" />
             <LanguageSwitch />
           </div>
         </div>

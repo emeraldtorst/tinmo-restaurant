@@ -38,6 +38,9 @@ export const de: TextBundle = {
     photoPrev: "Vorheriges Foto",
     photoNext: "Nächstes Foto",
     photoClose: "Schließen",
+    filmLabel: "Fotogalerie",
+    filmPause: "Automatischen Wechsel anhalten",
+    filmPlay: "Automatischen Wechsel starten",
   },
   nav: {
     menu: "Speisekarte",
@@ -70,7 +73,6 @@ export const de: TextBundle = {
     heading: "Aus der Küche",
     intro: "Von kunstvoll zubereitetem Sushi und feinen Maki über handgemachte Dim Sum und aromatische Udon bis hin zu würzigen Thai Currys. Frisch zubereitet, voller Geschmack und mit Liebe zum Detail. Zum süßen Abschluss erwartet Sie eine feine Auswahl an Pâtisserie.",
     groups: ["Sushi","Warme Gerichte","Dim Sum & Vorspeisen","Pâtisserie"],
-    moreLabel: "Weitere Fotos ansehen",
   },
   menus: {
     title: "Speisekarte",

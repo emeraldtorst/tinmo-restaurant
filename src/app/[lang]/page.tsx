@@ -25,18 +25,29 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         image={m.pines}
         video={{ videoLabel: text.alt.heroVideo, variants: heroVideo.variants }}
       />
-      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} rows={[[m.corner, m.windowWall], [m.barFlowers, m.stairs, m.sushi3]]} />
+      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} images={[m.corner, m.windowWall, m.barFlowers, m.stairs, m.sushi3]} />
       <SignatureDishes
         heading={text.dishes.heading}
         intro={text.dishes.intro}
-        groups={[
-          { label: text.dishes.groups[0], rows: [[m.dishNigiriPlatter, m.dishNigiriPlate]] },
-          { label: text.dishes.groups[1], rows: [[m.dishTeriyaki, m.dishDuck]] },
-          { label: text.dishes.groups[2], rows: [[m.dishDimSum, m.dishBao]] },
-          { label: text.dishes.groups[3], rows: [[m.dishDessertPistachio, m.dishDessertClay]] },
+        film={[
+          { image: m.dishNigiriPlatter, caption: text.dishes.groups[0] },
+          { image: m.dishNigiriPlate, caption: text.dishes.groups[0] },
+          { image: m.dishRollsLong, caption: text.dishes.groups[0] },
+          { image: m.dishDragonRoll, caption: text.dishes.groups[0] },
+          { image: m.dishRollsTea, caption: text.dishes.groups[0] },
+          { image: m.dishTeriyaki, caption: text.dishes.groups[1] },
+          { image: m.dishDuck, caption: text.dishes.groups[1] },
+          { image: m.dishChicken, caption: text.dishes.groups[1] },
+          { image: m.dishBowlBeef, caption: text.dishes.groups[1] },
+          { image: m.dishUdon, caption: text.dishes.groups[1] },
+          { image: m.dishRamen, caption: text.dishes.groups[1] },
+          { image: m.dishDimSum, caption: text.dishes.groups[2] },
+          { image: m.dishBao, caption: text.dishes.groups[2] },
+          { image: m.dishTartare, caption: text.dishes.groups[2] },
+          { image: m.dishBowlSalmon, caption: text.dishes.groups[2] },
+          { image: m.dishDessertPistachio, caption: text.dishes.groups[3] },
+          { image: m.dishDessertClay, caption: text.dishes.groups[3] },
         ]}
-        more={[m.dishRollsLong, m.dishDragonRoll, m.dishRollsTea, m.dishChicken, m.dishBowlBeef, m.dishUdon, m.dishRamen, m.dishTartare, m.dishBowlSalmon]}
-        moreLabel={text.dishes.moreLabel}
       />
       <GuestsAndPress locale={lang} text={text.guests} />
       <VisitSection locale={lang} />

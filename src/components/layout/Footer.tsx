@@ -16,7 +16,7 @@ function Item({ text, href }: { text: string; href: string | null }) {
       {text}
     </a>
   ) : (
-    <span className="text-bone/75">{text}</span>
+    <span className="text-muted-strong">{text}</span>
   );
 }
 
@@ -30,27 +30,27 @@ export default function Footer({ locale }: { locale: Locale }) {
   const instagram = getInstagram(text.placeholders);
 
   return (
-    <footer data-tone="dark" className="bg-ink text-bone">
+    <footer className="bg-paper text-ink">
       <Container className="pt-20 md:pt-28">
-        <div className="mb-16 h-px bg-line-dark" aria-hidden="true" />
+        <div className="mb-16 h-px bg-line" aria-hidden="true" />
         <div className="tm-grid gap-y-10 md:gap-y-12">
           <div className="col-span-2 text-[0.8125rem] leading-snug md:col-span-4 md:text-small md:leading-normal">
             <p className="tm-label">{t.visit}</p>
-            <p className="mt-4 text-bone/75">
+            <p className="mt-4 text-muted-strong">
               {address.lines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </p>
-            <p className="mt-3 text-bone/75">
+            <p className="mt-3 text-muted-strong">
               <Link href={localePath(locale, "/#visit")} prefetch={false} className="tm-link tm-tap">
                 {hoursBase.confirmed ? t.openingHours : text.visit.hoursLabel}
               </Link>
-              {hoursBase.confirmed ? null : <span className="block text-bone/60">{t.placeholderTimes}</span>}
+              {hoursBase.confirmed ? null : <span className="block text-muted-strong">{t.placeholderTimes}</span>}
             </p>
             <div className="mt-6 hidden md:block">
-              <ReserveButton tone="dark" size="sm" />
+              <ReserveButton size="sm" />
             </div>
           </div>
 
@@ -81,11 +81,11 @@ export default function Footer({ locale }: { locale: Locale }) {
           </div>
 
           <div className="col-span-6 md:hidden">
-            <ReserveButton tone="dark" size="sm" />
+            <ReserveButton size="sm" />
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 text-small text-bone/60 md:flex-row md:items-start md:justify-between">
+        <div className="mt-20 flex flex-col gap-4 text-small text-muted-strong md:flex-row md:items-start md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. {t.rights}
           </p>
@@ -104,7 +104,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <Image
-          src="/brand/tinmo-logo-cream.png"
+          src="/brand/tinmo-logo-olive.png"
           alt=""
           width={1400}
           height={427}

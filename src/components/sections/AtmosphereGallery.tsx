@@ -1,24 +1,19 @@
-import Ornament from "@/components/ui/Ornament";
 import Container from "@/components/ui/Container";
-import { Photo, type LightboxItem } from "@/components/ui/Lightbox";
+import Ornament from "@/components/ui/Ornament";
+import PhotoFilm from "@/components/ui/PhotoFilm";
 import type { ImageAsset } from "@/types/content";
 
 interface RoomProps {
   heading: string;
   /** The story, in paragraphs. The first one is set larger as the opening. */
   paragraphs: string[];
-  /** Photographs in rows; every photo is shown whole, and the photos in a row share one height. */
-  rows: ImageAsset[][];
+  /** The photographs of the room, shown as one film strip: every photo whole, one height, current one in the middle. */
+  images: ImageAsset[];
 }
 
-/**
- * The room: rows where each photograph keeps its own shape (nothing is cropped) and the row shares one height, because
- * each photo's width follows its proportions. On a phone the photos simply stack. A tap opens a photo large.
- */
-export default function AtmosphereGallery({ heading, paragraphs, rows }: RoomProps) {
+/** The story, then the room as a film strip. A tap on the middle photo opens it large. */
+export default function AtmosphereGallery({ heading, paragraphs, images }: RoomProps) {
   const [opening, ...rest] = paragraphs;
-  const group: LightboxItem[] = rows.flat().map((image) => ({ image }));
-  const indexed = rows.map((row) => row.map((image) => ({ image, index: group.findIndex((g) => g.image.src === image.src) })));
 
   return (
     <section id="room" aria-labelledby="room-title" className="bg-paper py-section">
@@ -42,20 +37,8 @@ export default function AtmosphereGallery({ heading, paragraphs, rows }: RoomPro
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 md:mt-16 md:gap-4">
-          {indexed.map((row, r) => (
-            <div key={r} className="flex flex-col gap-3 md:flex-row md:gap-4">
-              {row.map(({ image, index }) => (
-                <div
-                  key={image.src}
-                  className="min-w-0 md:[flex:var(--a)_1_0%]"
-                  style={{ ["--a" as string]: image.width / image.height }}
-                >
-                  <Photo group={group} index={index} sizes={`(min-width: 768px) ${Math.round(100 / row.length)}vw, 100vw`} />
-                </div>
-              ))}
-            </div>
-          ))}
+        <div className="mt-14 md:mt-24" data-reveal="fade-up">
+          <PhotoFilm items={images.map((image) => ({ image }))} />
         </div>
       </Container>
     </section>
