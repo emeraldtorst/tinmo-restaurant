@@ -45,7 +45,7 @@ export function buildRestaurantJsonLd(locale: Locale): Record<string, unknown> {
   if (site.url) {
     data.url = `${site.url}/${locale}`;
     data["@id"] = `${site.url}/#restaurant`;
-    data.logo = `${site.url}/brand/tinmo-logo-olive.png`;
+    data.logo = `${site.url}/brand/tinmo-logo-red.png`;
     data.image = photos.map((name) => `${site.url}/media/photos/${name}.webp`);
   }
 

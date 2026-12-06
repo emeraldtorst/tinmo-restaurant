@@ -26,13 +26,13 @@ export default function AtmosphereGallery({ heading, paragraphs, rows }: RoomPro
         <div className="tm-grid gap-y-10">
           <div className="col-span-6 md:col-span-5">
             <Ornament />
-            <h2 id="room-title" className="text-display-lg">
+            <h2 id="room-title" className="text-display-lg" data-reveal="fade-up">
               {heading}
             </h2>
           </div>
           <div className="col-span-6 md:col-span-6 md:col-start-7 md:pt-3">
-            <p className="font-display text-[1.375rem] leading-snug md:text-[1.75rem]">{opening}</p>
-            <div className="mt-8 grid gap-5 text-muted-strong md:mt-10">
+            <p className="font-display text-[1.375rem] leading-snug md:text-[1.75rem]" data-reveal="fade-up">{opening}</p>
+            <div className="mt-8 grid gap-5 text-muted-strong md:mt-10" data-reveal="fade-up">
               {rest.map((p) => (
                 <p key={p} className="max-w-[36rem]">
                   {p}

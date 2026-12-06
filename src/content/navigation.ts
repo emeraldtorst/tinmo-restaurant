@@ -8,7 +8,7 @@ export function getPrimaryNav(locale: Locale): NavLink[] {
   const t = getText(locale).nav;
   return [
     { label: t.room, href: localePath(locale, "/#room") },
-    { label: t.menu, href: localePath(locale, "/#menu") },
+    { label: t.menu, href: localePath(locale, "/#menus") },
     { label: t.visit, href: localePath(locale, "/#visit") },
   ];
 }

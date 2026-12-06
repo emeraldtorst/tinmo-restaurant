@@ -1,5 +1,5 @@
 import Container from "@/components/ui/Container";
-import { Photo, type LightboxItem } from "@/components/ui/Lightbox";
+import { OpenPhotosButton, Photo, type LightboxItem } from "@/components/ui/Lightbox";
 import { MenuCards } from "@/components/ui/MenuViewer";
 import Ornament from "@/components/ui/Ornament";
 import type { ImageAsset } from "@/types/content";
@@ -14,16 +14,21 @@ interface DishGroup {
 interface FoodProps {
   heading: string;
   intro: string;
+  /** The photographs shown on the page, in groups. */
   groups: DishGroup[];
+  /** More photographs that only open in the large view (after the ones above), via the "more photos" button. */
+  more: ImageAsset[];
+  moreLabel: string;
 }
 
 /**
- * The food on deep moss, in groups (sushi, hot dishes, dim sum, pâtisserie). Inside a group the photographs sit in rows
- * where each one keeps its own shape (nothing is cropped) and the row shares one height, because each photo's width
- * follows its proportions. A tap on any photo opens it large, with arrows through the whole set. The menus follow.
+ * The food on deep moss. The menus come first (that is what guests look for), then a short selection of photographs in
+ * groups (sushi, hot dishes, dim sum, pâtisserie), each one whole in its own shape. A tap opens a photo large, with arrows
+ * through the whole set; "more photos" opens the rest in the same large view.
  */
-export default function SignatureDishes({ heading, intro, groups }: FoodProps) {
-  const all: LightboxItem[] = groups.flatMap((g) => g.rows.flat()).map((image) => ({ image }));
+export default function SignatureDishes({ heading, intro, groups, more, moreLabel }: FoodProps) {
+  const visible = groups.flatMap((g) => g.rows.flat());
+  const all: LightboxItem[] = [...visible, ...more].map((image) => ({ image }));
   let next = 0;
   const indexed = groups.map((g) => ({
     label: g.label,
@@ -34,14 +39,18 @@ export default function SignatureDishes({ heading, intro, groups }: FoodProps) {
     <section id="menu" aria-labelledby="menu-title" data-tone="dark" className="bg-ink py-section text-bone">
       <Container>
         <Ornament />
-        <h2 id="menu-title" className="text-display-lg">
+        <h2 id="menu-title" className="text-display-lg" data-reveal="fade-up">
           {heading}
         </h2>
-        <p className="mt-5 max-w-[44rem] font-display text-[1.0625rem] leading-snug md:text-lead text-bone/80">{intro}</p>
+        <p className="mt-5 max-w-[44rem] font-display text-[1.0625rem] leading-snug md:text-lead text-bone/80" data-reveal="fade-up">{intro}</p>
+
+        <div id="menus" className="mt-10 md:mt-14">
+          <MenuCards />
+        </div>
 
         {indexed.map((group) => (
-          <div key={group.label} className="mt-14 md:mt-20">
-            <h3 className="flex items-center gap-5 font-display text-[1.5rem] leading-none md:text-[1.875rem]">
+          <div key={group.label} className="mt-16 md:mt-24">
+            <h3 className="flex items-center gap-5 font-display text-[1.5rem] leading-none md:text-[1.875rem]" data-reveal="fade-up">
               {group.label}
               <span aria-hidden="true" className="h-px flex-1 bg-line-dark" />
             </h3>
@@ -59,9 +68,13 @@ export default function SignatureDishes({ heading, intro, groups }: FoodProps) {
           </div>
         ))}
 
-        <div className="mt-20 md:mt-28">
-          <MenuCards />
-        </div>
+        {more.length > 0 ? (
+          <p className="mt-10 md:mt-14" data-reveal="fade-up">
+            <OpenPhotosButton items={all} index={visible.length}>
+              {moreLabel} ({more.length})
+            </OpenPhotosButton>
+          </p>
+        ) : null}
       </Container>
     </section>
   );

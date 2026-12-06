@@ -37,11 +37,11 @@ export default function VisitSection({ locale }: { locale: Locale }) {
         <div className="tm-grid">
           <div className="col-span-6 md:col-span-5">
                 <Ornament />
-                <h2 id="visit-title" className="text-display-md">
+                <h2 id="visit-title" className="text-display-md" data-reveal="fade-up">
               {t.heading}
             </h2>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3" data-reveal="fade-up">
               <ReserveButton />
               {directions.href ? (
                 <Button href={directions.href} variant="outline">
@@ -71,6 +71,10 @@ export default function VisitSection({ locale }: { locale: Locale }) {
                     ))}
                   </address>
                 </dd>
+              </div>
+              <div className="border-t border-line pt-5" data-reveal="fade-up">
+                <dt className="tm-label text-muted-strong">{t.transitLabel}</dt>
+                <dd className="mt-2">{t.transit}</dd>
               </div>
               <div className="border-t border-line pt-5" data-reveal="fade-up">
                 <dt className="tm-label text-muted-strong">{t.phone}</dt>

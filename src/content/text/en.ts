@@ -72,6 +72,7 @@ export const en = {
     heading: "From the kitchen",
     intro: "From artfully prepared sushi and fine maki to handmade dim sum, aromatic udon and spicy Thai curries. Freshly prepared, full of flavour and made with care for detail. A fine selection of pâtisserie awaits you for a sweet finish.",
     groups: ["Sushi","Hot dishes","Dim sum & starters","Pâtisserie"],
+    moreLabel: "See more photos",
   },
   menus: {
     title: "Menu",
@@ -95,6 +96,8 @@ export const en = {
   visit: {
     heading: "Visit us",
     address: "Address",
+    transitLabel: "Getting here",
+    transit: "Right by Schwedenplatz (U1, U4)",
     phone: "Phone",
     email: "Email",
     hoursLabel: "Opening hours",

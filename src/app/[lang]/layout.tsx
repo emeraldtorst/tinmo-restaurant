@@ -12,6 +12,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { LocaleProvider } from "@/components/ui/LocaleProvider";
 import BackToTop from "@/components/ui/BackToTop";
+import RevealObserver from "@/components/ui/RevealObserver";
 import { LightboxProvider } from "@/components/ui/Lightbox";
 import { MenuProvider } from "@/components/ui/MenuViewer";
 import { ReservationProvider } from "@/components/ui/ReservationDialog";
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FFFEF4",
+  themeColor: "#FDF9F1",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -114,6 +115,7 @@ export default async function RootLayout({ children, params }: LangParams & { ch
             </MenuProvider>
           </ReservationProvider>
           <BackToTop />
+          <RevealObserver />
         </LocaleProvider>
         <script
           type="application/ld+json"

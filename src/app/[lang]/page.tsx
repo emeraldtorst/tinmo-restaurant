@@ -30,11 +30,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         heading={text.dishes.heading}
         intro={text.dishes.intro}
         groups={[
-          { label: text.dishes.groups[0], rows: [[m.dishRollsLong], [m.dishNigiriPlatter, m.dishNigiriPlate], [m.dishDragonRoll, m.dishRollsTea]] },
-          { label: text.dishes.groups[1], rows: [[m.dishChicken, m.dishBowlBeef], [m.dishTeriyaki, m.dishDuck], [m.dishUdon, m.dishRamen]] },
-          { label: text.dishes.groups[2], rows: [[m.dishDimSum, m.dishBao], [m.dishTartare, m.dishBowlSalmon]] },
+          { label: text.dishes.groups[0], rows: [[m.dishNigiriPlatter, m.dishNigiriPlate]] },
+          { label: text.dishes.groups[1], rows: [[m.dishTeriyaki, m.dishDuck]] },
+          { label: text.dishes.groups[2], rows: [[m.dishDimSum, m.dishBao]] },
           { label: text.dishes.groups[3], rows: [[m.dishDessertPistachio, m.dishDessertClay]] },
         ]}
+        more={[m.dishRollsLong, m.dishDragonRoll, m.dishRollsTea, m.dishChicken, m.dishBowlBeef, m.dishUdon, m.dishRamen, m.dishTartare, m.dishBowlSalmon]}
+        moreLabel={text.dishes.moreLabel}
       />
       <GuestsAndPress locale={lang} text={text.guests} />
       <VisitSection locale={lang} />

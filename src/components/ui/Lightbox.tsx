@@ -141,6 +141,16 @@ interface PhotoProps {
   sizes: string;
 }
 
+/** A text button that opens the large view on `items[index]`, e.g. "See more photos". */
+export function OpenPhotosButton({ items, index, children }: { items: LightboxItem[]; index: number; children: ReactNode }) {
+  const { open } = useLightbox();
+  return (
+    <button type="button" onClick={() => open(items, index)} aria-haspopup="dialog" className="tm-link tm-tap tm-label" data-underline>
+      {children}
+    </button>
+  );
+}
+
 /** A photograph, shown whole in its own shape; a tap opens it large. */
 export function Photo({ group, index, sizes }: PhotoProps) {
   const { open } = useLightbox();

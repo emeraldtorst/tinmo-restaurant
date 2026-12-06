@@ -29,11 +29,11 @@ export default function ReservationCTA({ heading, line, image, placeholders }: R
       </div>
       <Container className="relative pb-14 pt-32 md:pb-20">
         <Ornament />
-        <h2 id="reserve-title" className="text-display-lg">
+        <h2 id="reserve-title" className="text-display-lg" data-reveal="fade-up">
           {heading}
         </h2>
-        <p className="mt-4 max-w-[30rem] font-display text-lead text-bone/85">{line}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <p className="mt-4 max-w-[30rem] font-display text-lead text-bone/85" data-reveal="fade-up">{line}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal="fade-up">
           <ReserveButton tone="dark" size="lg" />
           {phone.href ? (
             <a href={phone.href} className="tm-link tm-tap text-small">

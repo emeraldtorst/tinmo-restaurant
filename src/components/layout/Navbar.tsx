@@ -56,7 +56,7 @@ export default function Navbar({ links, homeHref }: NavbarProps) {
         <div className="mx-auto flex h-[4.5rem] w-full max-w-content items-center justify-between px-gutter">
           <Link href={homeHref} prefetch={false} aria-label={ui.homeAria} className="block">
             <Image
-              src={dark || open ? "/brand/tinmo-mark-cream.png" : "/brand/tinmo-mark-olive.png"}
+              src={dark || open ? "/brand/tinmo-mark-cream.png" : "/brand/tinmo-mark-red.png"}
               alt=""
               width={1400}
               height={342}

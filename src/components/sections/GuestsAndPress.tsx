@@ -37,12 +37,12 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
     <section id="guests" aria-labelledby="guests-title" className="bg-paper py-section">
       <Container>
         <Ornament />
-        <p className="tm-label text-muted-strong">{text.eyebrow}</p>
+        <p className="tm-label text-muted-strong" data-reveal="fade-up">{text.eyebrow}</p>
         <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="guests-title" className="text-display-lg">
+          <h2 id="guests-title" className="text-display-lg" data-reveal="fade-up">
             {text.heading}
           </h2>
-          <div className="md:text-right">
+          <div className="md:text-right" data-reveal="fade-up">
             <p className="flex items-baseline gap-3 md:justify-end">
               <span className="font-display text-[3rem] leading-none">{google.rating[locale]}</span>
               <span role="img" aria-label={text.stars} className="text-[1.25rem] tracking-[0.2em] text-accent">
@@ -59,8 +59,8 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
         </div>
 
         <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
-          {reviews.map((r) => (
-            <li key={r.name} className="tm-frame flex flex-col border border-line bg-bone p-7 md:p-9">
+          {reviews.map((r, i) => (
+            <li key={r.name} className="tm-frame tm-lift flex flex-col border border-line bg-bone p-7 md:p-9" data-reveal="fade-up" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
               <span role="img" aria-label={text.stars} className="text-[0.95rem] tracking-[0.2em] text-accent">
                 ★★★★★
               </span>
@@ -92,12 +92,12 @@ export default function GuestsAndPress({ locale, text }: { locale: Locale; text:
     <section id="press" aria-labelledby="press-title" data-tone="dark" className="bg-ink py-section text-bone">
       <Container>
         <Ornament />
-        <h2 id="press-title" className="text-display-md">
+        <h2 id="press-title" className="text-display-md" data-reveal="fade-up">
           {text.pressHeading}
         </h2>
         <ul className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
           {press.map((p, i) => (
-            <li key={p.url} className="tm-frame flex flex-col border border-line-dark p-8 md:p-12">
+            <li key={p.url} className="tm-frame tm-lift flex flex-col border border-line-dark p-8 md:p-12" data-reveal="fade-up" style={{ "--d": `${i * 140}ms` } as React.CSSProperties}>
               <span
                 role="img"
                 aria-label={p.outlet}

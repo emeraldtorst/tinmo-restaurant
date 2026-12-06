@@ -30,8 +30,8 @@ export default function Hero({ heading, line, menuLabel, image, video }: HeroPro
       <div className="absolute inset-0">
         <MediaImage asset={image} sizes="100vw" ratio="fill" priority hover={false} reveal={false} />
         <HeroVideo media={video} />
-        <div className="scrim-bottom absolute inset-0" />
-        <div className="scrim-top absolute inset-0" />
+        <div className="scrim-hero-bottom absolute inset-0" />
+        <div className="scrim-hero-top absolute inset-0" />
       </div>
 
       <Container className="relative pb-12 pt-40 md:pb-20">
@@ -58,6 +58,7 @@ export default function Hero({ heading, line, menuLabel, image, video }: HeroPro
           </MenuButton>
         </div>
       </Container>
+      <div aria-hidden="true" className="tm-scrollcue" />
       <div data-hero-sentinel aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-24 h-px" />
     </section>
   );
