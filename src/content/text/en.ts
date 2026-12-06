@@ -83,13 +83,6 @@ export const en = {
     close: "Close",
     tabs: "Menus",
   },
-  promo: {
-    eyebrow: "Grand Opening Special",
-    heading: "30% off all food",
-    dates: "17 – 29 November 2026",
-    body: "To celebrate the opening of TINMO, all food is 30% off. The offer runs from 17 to 29 November 2026. Reserve your table online or by phone.",
-    label: "Video: the opening offer at TINMO"
-  },
   gallery: {
     heading: "Our story",
     paragraphs: [

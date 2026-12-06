@@ -15,7 +15,7 @@ export const menuFiles = [
     id: "lunch",
     file: "/menu/lunch.pdf",
     spreads: [
-      [{ src: "/menu/pages/lunch-20261201-01.webp", width: 1300, height: 1839 }],
+      [{ src: "/menu/pages/lunch-20261206-01.webp", width: 1300, height: 1802 }],
     ],
   },
   {

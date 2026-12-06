@@ -81,13 +81,6 @@ export const de: TextBundle = {
     close: "Schließen",
     tabs: "Speisekarten",
   },
-  promo: {
-    eyebrow: "Grand Opening Special",
-    heading: "30 % Rabatt auf alle Speisen",
-    dates: "17. – 29. November 2026",
-    body: "Zur Eröffnung von TINMO erhalten Sie 30 % Rabatt auf alle Speisen. Die Aktion gilt vom 17. bis 29. November 2026. Reservieren Sie Ihren Tisch online oder telefonisch.",
-    label: "Video: Die Eröffnungsaktion bei TINMO"
-  },
   gallery: {
     heading: "Unsere Story",
     paragraphs: [
