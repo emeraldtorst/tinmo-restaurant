@@ -75,6 +75,7 @@ export const en = {
     heading: "From the kitchen",
     intro: "From artfully prepared sushi and fine maki to handmade dim sum, aromatic udon and spicy Thai curries. Freshly prepared, full of flavour and made with care for detail. A fine selection of pâtisserie awaits you for a sweet finish.",
     groups: ["Sushi","Hot dishes","Dim sum & starters","Pâtisserie"],
+    lines: ["Nigiri, uramaki and signature rolls.","From teriyaki and duck to udon.","Dim sum, bao and fresh bowls.","Matcha terramisu, pistachio and more."],
   },
   menus: {
     title: "Menu",
@@ -93,7 +94,29 @@ export const en = {
       "For us, TINMO is more than a restaurant. After more than 20 years in hospitality and twelve years in our small restaurant, we, as a couple, have fulfilled a long-cherished dream: to create a place where good food and warm hospitality come together.",
       "In the heart of Vienna’s city centre, TINMO brings together the diversity of Asian cuisine – from freshly prepared sushi and creative signature rolls to fine dim sum, udon, aromatic Thai curries and much-loved Asian classics. Warm wood tones, soft lighting and loving details create a cosy atmosphere in which you will want to linger.",
       "Whether for lunch, dinner with friends or special moments with the family – at TINMO we want to turn small moments into beautiful memories."
-    ]
+    ],
+    spreads: [
+      {
+        title: "Bamboo fans & linen",
+        line: "A quiet corner with wooden tables and small lamps."
+      },
+      {
+        title: "Pine mural & lanterns",
+        line: "Paper lanterns in front of the pine-tree mural."
+      },
+      {
+        title: "The bar",
+        line: "Fresh flowers, rows of glasses and painted paper hangings."
+      },
+      {
+        title: "The red staircase",
+        line: "The way past the long wooden bar."
+      },
+      {
+        title: "Sushi in the room",
+        line: "At the table, in front of the blossom mural."
+      }
+    ],
   },
   visit: {
     heading: "Visit us",

@@ -25,29 +25,16 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         image={m.pines}
         video={{ videoLabel: text.alt.heroVideo, variants: heroVideo.variants }}
       />
-      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} images={[m.corner, m.windowWall, m.barFlowers, m.stairs, m.sushi3]} />
+      <AtmosphereGallery heading={text.gallery.heading} paragraphs={text.gallery.paragraphs} spreads={[m.corner, m.windowWall, m.barFlowers, m.stairs, m.sushi3].map((image, i) => ({ image, ...text.gallery.spreads[i] }))} />
       <SignatureDishes
         heading={text.dishes.heading}
         intro={text.dishes.intro}
-        film={[
-          { image: m.dishNigiriPlatter, caption: text.dishes.groups[0] },
-          { image: m.dishNigiriPlate, caption: text.dishes.groups[0] },
-          { image: m.dishRollsLong, caption: text.dishes.groups[0] },
-          { image: m.dishDragonRoll, caption: text.dishes.groups[0] },
-          { image: m.dishRollsTea, caption: text.dishes.groups[0] },
-          { image: m.dishTeriyaki, caption: text.dishes.groups[1] },
-          { image: m.dishDuck, caption: text.dishes.groups[1] },
-          { image: m.dishChicken, caption: text.dishes.groups[1] },
-          { image: m.dishBowlBeef, caption: text.dishes.groups[1] },
-          { image: m.dishUdon, caption: text.dishes.groups[1] },
-          { image: m.dishRamen, caption: text.dishes.groups[1] },
-          { image: m.dishDimSum, caption: text.dishes.groups[2] },
-          { image: m.dishBao, caption: text.dishes.groups[2] },
-          { image: m.dishTartare, caption: text.dishes.groups[2] },
-          { image: m.dishBowlSalmon, caption: text.dishes.groups[2] },
-          { image: m.dishDessertPistachio, caption: text.dishes.groups[3] },
-          { image: m.dishDessertClay, caption: text.dishes.groups[3] },
-        ]}
+        spreads={[
+          { image: m.dishNigiriPlatter, extras: [m.dishNigiriPlate, m.dishRollsLong, m.dishDragonRoll, m.dishRollsTea] },
+          { image: m.dishTeriyaki, extras: [m.dishDuck, m.dishChicken, m.dishBowlBeef, m.dishUdon, m.dishRamen] },
+          { image: m.dishDimSum, extras: [m.dishBao, m.dishTartare, m.dishBowlSalmon] },
+          { image: m.dishDessertPistachio, extras: [m.dishDessertClay] },
+        ].map((s, i) => ({ ...s, title: text.dishes.groups[i], line: text.dishes.lines[i] }))}
       />
       <GuestsAndPress locale={lang} text={text.guests} />
       <VisitSection locale={lang} />

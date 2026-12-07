@@ -1,18 +1,17 @@
 import Container from "@/components/ui/Container";
 import Ornament from "@/components/ui/Ornament";
-import PhotoFilm from "@/components/ui/PhotoFilm";
-import type { ImageAsset } from "@/types/content";
+import PhotoSpreads, { type Spread } from "@/components/ui/PhotoSpreads";
 
 interface RoomProps {
   heading: string;
   /** The story, in paragraphs. The first one is set larger as the opening. */
   paragraphs: string[];
-  /** The photographs of the room, shown as one film strip: every photo whole, one height, current one in the middle. */
-  images: ImageAsset[];
+  /** The room, told as magazine spreads: one big photo each, with a title and a line. */
+  spreads: Spread[];
 }
 
-/** The story, then the room as a film strip. A tap on the middle photo opens it large. */
-export default function AtmosphereGallery({ heading, paragraphs, images }: RoomProps) {
+/** The story, then the room as spreads. A tap on any photo opens it large. */
+export default function AtmosphereGallery({ heading, paragraphs, spreads }: RoomProps) {
   const [opening, ...rest] = paragraphs;
 
   return (
@@ -37,8 +36,8 @@ export default function AtmosphereGallery({ heading, paragraphs, images }: RoomP
           </div>
         </div>
 
-        <div className="mt-14 md:mt-24" data-reveal="fade-up">
-          <PhotoFilm items={images.map((image) => ({ image }))} />
+        <div className="mt-20 md:mt-32">
+          <PhotoSpreads spreads={spreads} />
         </div>
       </Container>
     </section>

@@ -1,22 +1,19 @@
 import Container from "@/components/ui/Container";
 import { MenuCards } from "@/components/ui/MenuViewer";
 import Ornament from "@/components/ui/Ornament";
-import PhotoFilm from "@/components/ui/PhotoFilm";
-import type { ImageAsset } from "@/types/content";
+import PhotoSpreads, { type Spread } from "@/components/ui/PhotoSpreads";
 
 interface FoodProps {
   heading: string;
   intro: string;
-  /** Every dish photograph in order, with its group name (Sushi, Warme Gerichte, ...) shown underneath. */
-  film: Array<{ image: ImageAsset; caption: string }>;
+  /** The dishes, told as magazine spreads (Sushi, Warme Gerichte, ...). */
+  spreads: Spread[];
 }
 
 /**
- * The food, on white. The menus come first (that is what guests look for), then every dish photograph as one film
- * strip: each photo whole, the current one in the middle, the group name underneath. A tap on the middle photo opens it
- * large, with arrows through the whole set.
+ * The food, on white. The menus come first (that is what guests look for), then the dishes as magazine spreads.
  */
-export default function SignatureDishes({ heading, intro, film }: FoodProps) {
+export default function SignatureDishes({ heading, intro, spreads }: FoodProps) {
   return (
     <section id="menu" aria-labelledby="menu-title" className="border-t border-line bg-paper py-section text-ink">
       <Container>
@@ -30,8 +27,8 @@ export default function SignatureDishes({ heading, intro, film }: FoodProps) {
           <MenuCards tone="light" />
         </div>
 
-        <div className="mt-16 md:mt-24" data-reveal="fade-up">
-          <PhotoFilm items={film} />
+        <div className="mt-20 md:mt-32">
+          <PhotoSpreads spreads={spreads} />
         </div>
       </Container>
     </section>

@@ -73,6 +73,7 @@ export const de: TextBundle = {
     heading: "Aus der Küche",
     intro: "Von kunstvoll zubereitetem Sushi und feinen Maki über handgemachte Dim Sum und aromatische Udon bis hin zu würzigen Thai Currys. Frisch zubereitet, voller Geschmack und mit Liebe zum Detail. Zum süßen Abschluss erwartet Sie eine feine Auswahl an Pâtisserie.",
     groups: ["Sushi","Warme Gerichte","Dim Sum & Vorspeisen","Pâtisserie"],
+    lines: ["Nigiri, Uramaki und Signature Rolls.","Von Teriyaki über Ente bis Udon.","Dim Sum, Bao und frische Bowls.","Matcha-Terramisu, Pistazie und mehr."],
   },
   menus: {
     title: "Speisekarte",
@@ -91,7 +92,29 @@ export const de: TextBundle = {
       "Für uns ist TINMO mehr als nur ein Restaurant. Nach über 20 Jahren Erfahrung in der Gastronomie und zwölf Jahren in unserem kleinen Restaurant haben wir uns als Ehepaar einen lang gehegten Traum erfüllt: einen Ort zu schaffen, an dem gutes Essen und herzliche Gastfreundschaft zusammenkommen.",
       "Mitten in der Wiener Innenstadt vereint TINMO die Vielfalt der asiatischen Küche – von frisch zubereitetem Sushi und kreativen Signature Rolls über feine Dim Sum bis hin zu Udon, aromatischen Thai Currys und beliebten asiatischen Klassikern. Warme Holztöne, sanftes Licht und liebevolle Details schaffen eine gemütliche Atmosphäre, in der man gerne verweilt.",
       "Ob zum Mittagessen, zum Abendessen mit Freunden oder für besondere Momente mit der Familie – bei TINMO möchten wir aus kleinen Augenblicken schöne Erinnerungen machen."
-    ]
+    ],
+    spreads: [
+      {
+        title: "Bambusfächer & Leinen",
+        line: "Eine ruhige Ecke mit Holztischen und kleinen Lampen."
+      },
+      {
+        title: "Kiefernwand & Laternen",
+        line: "Papierlaternen vor der Wand mit Kiefernmotiv."
+      },
+      {
+        title: "Die Bar",
+        line: "Frische Blumen, gläserne Reihen und gemalte Papierbahnen."
+      },
+      {
+        title: "Die rote Treppe",
+        line: "Der Weg vorbei an der langen Holzbar."
+      },
+      {
+        title: "Sushi im Raum",
+        line: "Am Tisch, vor der Wand mit Blütenbäumen."
+      }
+    ],
   },
   visit: {
     heading: "Besuchen Sie uns",
